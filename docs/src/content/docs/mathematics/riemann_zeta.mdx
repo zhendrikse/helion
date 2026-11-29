@@ -1,0 +1,49 @@
+---
+title: The Riemann zeta function
+sidebar:
+  label: 🌀 Riemann zeta function
+description: An interactive complex domain-coloring visualization of the Riemann zeta function and its non-trivial zeros.
+layout: ../../../layouts/DocsLayout.astro
+---
+
+<div className="badgeRow">
+    <a href="https://en.wikipedia.org/wiki/JavaScript">
+        <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-007ACC?logo=javascript&logoColor=white"/>
+    </a>
+    <a href="https://threejs.org/">
+        <img alt="Three.js" src="https://img.shields.io/badge/Three.js-000000?logo=three.js&logoColor=white"/>
+    </a>
+</div>
+
+### The Riemann zeta function in the complex plane
+<div class="header_line"></div>
+
+<div class="badgeRow">
+    <a href="https://github.com/zhendrikse/helion/blob/feature/riemann-zeta-domain-coloring/examples/mathematics/scenes/riemann_zeta.js">
+        <img alt="Source" src="https://img.shields.io/badge/github-repo-green?logo=github&label=riemann_zeta.js"/>
+    </a>
+</div>
+
+The Riemann zeta function is defined by
+
+$$
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s},
+\qquad s = \sigma + it.
+$$
+
+The series converges when $\operatorname{Re}(s) > 1$. The function can, however,
+be continued analytically to the rest of the complex plane, apart from a simple
+pole at $s=1$.
+
+This visualization colors every point $s$ according to the value of $\zeta(s)$:
+the hue represents the complex phase, while the brightness represents its
+magnitude. The characteristic patterns reveal the non-trivial zeros in the
+critical strip $0 < \operatorname{Re}(s) < 1$.
+
+The displayed region includes the first few non-trivial zeros, which lie on
+the critical line $\operatorname{Re}(s)=\frac12$.
+
+<div id="riemannZetaContainer"></div>
+<script type="module" src={import.meta.env.BASE_URL + "examples/mathematics/scenes/riemann_zeta.js"}></script>
+
+Further reading: [Riemann zeta function](https://en.wikipedia.org/wiki/Riemann_zeta_function).
