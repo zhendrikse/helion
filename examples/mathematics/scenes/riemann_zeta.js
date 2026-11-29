@@ -78,8 +78,8 @@ function riemannZeta(s) {
     for (let k = 0; k < EULER_MACLAURIN_TERMS.length; k++) {
         const order = 2 * k + 1;
         if (k > 0) {
-            const firstFactor = sigma + order - 2;
-            const secondFactor = sigma + order - 1;
+            const firstFactor = sigma + order - 1;
+            const secondFactor = sigma + order;
             let a = risingReal * firstFactor - risingImag * t;
             let b = risingReal * t + risingImag * firstFactor;
             risingReal = a * secondFactor - b * t;
@@ -87,7 +87,7 @@ function riemannZeta(s) {
         }
 
         const [powerReal, powerImag] = complexExp(
-            (-sigma - order + 1) * logN,
+            (-sigma - order) * logN,
             -t * logN
         );
         const termReal = risingReal * powerReal - risingImag * powerImag;
