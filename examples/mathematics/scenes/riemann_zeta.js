@@ -59,7 +59,7 @@ function riemannZeta(s) {
     // Finite Dirichlet sum.
     for (let index = 0; index < LOG_INTEGERS.length; index++) {
         const logN = LOG_INTEGERS[index];
-        const angle = -t * logN;
+        const angle = -t * LOG_SUM_LIMIT;
         const amplitude = Math.exp(-sigma * logN);
         real += amplitude * Math.cos(angle);
         imag += amplitude * Math.sin(angle);
@@ -93,7 +93,7 @@ function riemannZeta(s) {
 
         const [powerReal, powerImag] = complexExp(
             (-sigma - order) * LOG_SUM_LIMIT,
-            -t * logN
+            -t * LOG_SUM_LIMIT
         );
         const termReal = risingReal * powerReal - risingImag * powerImag;
         const termImag = risingReal * powerImag + risingImag * powerReal;
