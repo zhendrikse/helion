@@ -26,6 +26,11 @@ const EULER_MACLAURIN_TERMS = [
 ];
 
 const SUM_LIMIT = 64;
+const LOG_SUM_LIMIT = Math.log(SUM_LIMIT);
+const LOG_INTEGERS = Array.from(
+    { length: SUM_LIMIT - 1 },
+    (_value, index) => Math.log(index + 1)
+);
 
 /** @param {number} re @param {number} im */
 function complexExp(re, im) {
@@ -52,22 +57,22 @@ function riemannZeta(s) {
     let imag = 0;
 
     // Finite Dirichlet sum.
-    for (let n = 1; n < SUM_LIMIT; n++) {
-        const angle = -t * Math.log(n);
-        const amplitude = Math.exp(-sigma * Math.log(n));
+    for (let index = 0; index < LOG_INTEGERS.length; index++) {
+        const logN = LOG_INTEGERS[index];
+        const angle = -t * logN;
+        const amplitude = Math.exp(-sigma * logN);
         real += amplitude * Math.cos(angle);
         imag += amplitude * Math.sin(angle);
     }
 
     // N^(1-s)/(s-1)
-    const logN = Math.log(SUM_LIMIT);
-    const [tailReal, tailImag] = complexExp((1 - sigma) * logN, -t * logN);
+    const [tailReal, tailImag] = complexExp((1 - sigma) * LOG_SUM_LIMIT, -t * LOG_SUM_LIMIT);
     const denominator = (sigma - 1) ** 2 + t * t;
     real += (tailReal * (sigma - 1) + tailImag * t) / denominator;
     imag += (tailImag * (sigma - 1) - tailReal * t) / denominator;
 
     // One-half N^(-s).
-    const [halfReal, halfImag] = complexExp(-sigma * logN, -t * logN);
+    const [halfReal, halfImag] = complexExp(-sigma * LOG_SUM_LIMIT, -t * LOG_SUM_LIMIT);
     real += 0.5 * halfReal;
     imag += 0.5 * halfImag;
 
@@ -87,7 +92,7 @@ function riemannZeta(s) {
         }
 
         const [powerReal, powerImag] = complexExp(
-            (-sigma - order) * logN,
+            (-sigma - order) * LOG_SUM_LIMIT,
             -t * logN
         );
         const termReal = risingReal * powerReal - risingImag * powerImag;
