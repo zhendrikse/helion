@@ -1,5 +1,5 @@
 {
-  "name": "helion",
+  "name": "@zhendrikse/helion",
   "version": "1.0.1",
   "type": "module",
   "description": "A web-based simulation environment for educational and scientific visualizations",
