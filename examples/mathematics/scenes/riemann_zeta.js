@@ -110,7 +110,8 @@ const zeta = new ComplexFunction({
 });
 
 const zetaView = new ComplexSurfaceView2D({
-    brightnessFunction: modulus => Math.min(1, Math.log1p(modulus) / Math.log(10))
+    // Keep every texel opaque; the complex color mapper itself encodes |zeta(s)|.
+    brightnessFunction: () => 1
 });
 
 const simulation = Simulation.with({
