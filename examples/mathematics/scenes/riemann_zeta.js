@@ -59,7 +59,7 @@ function riemannZeta(s) {
     // Finite Dirichlet sum.
     for (let index = 0; index < LOG_INTEGERS.length; index++) {
         const logN = LOG_INTEGERS[index];
-        const angle = -t * LOG_SUM_LIMIT;
+        const angle = -t * logN;
         const amplitude = Math.exp(-sigma * logN);
         real += amplitude * Math.cos(angle);
         imag += amplitude * Math.sin(angle);
@@ -85,8 +85,8 @@ function riemannZeta(s) {
         if (k > 0) {
             const firstFactor = sigma + order - 1;
             const secondFactor = sigma + order;
-            let a = risingReal * firstFactor - risingImag * t;
-            let b = risingReal * t + risingImag * firstFactor;
+            const a = risingReal * firstFactor - risingImag * t;
+            const b = risingReal * t + risingImag * firstFactor;
             risingReal = a * secondFactor - b * t;
             risingImag = a * t + b * secondFactor;
         }
